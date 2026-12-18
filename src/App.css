@@ -1,0 +1,14 @@
+.layout{
+    display: flex;
+}
+
+.content{
+    flex: 1;
+    padding: 32px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+}
