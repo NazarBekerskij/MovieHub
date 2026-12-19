@@ -1,7 +1,8 @@
 import MovieCard from "../components/MovieCard/MovieCard";
-import { movies } from "../data/movies";
+import { useMovies } from "../context/MoviesContext";
 
 function Favorites () {
+  const {movies} = useMovies()
   const favorites = movies.filter(movie => movie.liked)
 
   return (

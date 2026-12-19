@@ -1,10 +1,21 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { movies as initialMovies } from "../data/movies";
+import { nanoid } from "nanoid";
 
 const MoviesContext = createContext();
 
 export function MoviesProvider({ children }) {
-  const [movies, setMovies] = useState(initialMovies);
+
+  const [movies, setMovies] = useState(() => {
+    const saved = localStorage.getItem("movies");
+    return saved ? JSON.parse(saved) : initialMovies;
+  });
+
+
+  useEffect(() => {
+    localStorage.setItem("movies", JSON.stringify(movies))
+  }, [movies])
+
 
   function toggleLike(id) {
     setMovies((prev) =>
@@ -14,8 +25,20 @@ export function MoviesProvider({ children }) {
     );
   }
 
+
+  function addMovie (movie)  {
+    setMovies((prev) => [
+      {
+        ...movie, 
+        id: nanoid(), 
+        liked: false
+      },
+      ...prev
+    ])
+  }
+
   return (
-    <MoviesContext.Provider value={{ movies, toggleLike }}>
+    <MoviesContext.Provider value={{ movies, toggleLike, addMovie }}>
       {children}
     </MoviesContext.Provider>
   );
