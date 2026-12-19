@@ -21,8 +21,8 @@
     cursor: text;
 }
 
-.search:focus-width {
-    border-color: #8b8cff;
+.search:focus-within {
+  border-color: #8b8cff;
 }
 
 .icon {
