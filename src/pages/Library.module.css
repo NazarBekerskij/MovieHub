@@ -1,0 +1,40 @@
+.titleRow {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.title {
+    margin: 0;
+    font-style: 30px;
+}
+
+.count {
+  font-size: 15px;
+  color: #a3a6c2;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.chip {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: transparent;
+  color: #e6e7f2;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chip.chipActive {
+  background: #8b8cff;
+  color: #0b0d1a;
+  border-color: transparent;
+}

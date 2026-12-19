@@ -5,6 +5,8 @@ import { nanoid } from "nanoid";
 const MoviesContext = createContext();
 
 export function MoviesProvider({ children }) {
+  const [query, setQuery] = useState("")
+
 
   const [movies, setMovies] = useState(() => {
     const saved = localStorage.getItem("movies");
@@ -31,14 +33,19 @@ export function MoviesProvider({ children }) {
       {
         ...movie, 
         id: nanoid(), 
-        liked: false
+        liked: false,
+        addedAt: Date.now()
       },
       ...prev
     ])
   }
 
+  function removeMovie (id) {
+    setMovies((prev) => prev.filter((movie) => movie.id !== id))
+  }
+
   return (
-    <MoviesContext.Provider value={{ movies, toggleLike, addMovie }}>
+    <MoviesContext.Provider value={{ movies, toggleLike, addMovie, removeMovie,  query, setQuery}}>
       {children}
     </MoviesContext.Provider>
   );

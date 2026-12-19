@@ -1,32 +1,50 @@
 .card {
-  width: 200px;
+  width: 100%;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
+  padding: 10px;
+  background: #161830;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .posterWrap {
   position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0b0d1a;
 }
 
 .poster {
+  display: block;
   width: 100%;
   aspect-ratio: 2 / 3;
   object-fit: cover;
-  border-radius: 12px;
-  display: block;
-  background: #161830;
 }
 
 .rating {
   position: absolute;
   top: 8px;
   left: 8px;
-  padding: 3px 8px;
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.65);
-  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(11, 13, 26, 0.75);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
   font-size: 13px;
+  font-weight: 700;
+}
+
+.star {
+  color: #ffc94d;
+  fill: #ffc94d;
 }
 
 .like {
@@ -35,30 +53,93 @@
   right: 8px;
   width: 28px;
   height: 28px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.65);
-  color: #fff;
   display: grid;
   place-items: center;
-  font-size: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(11, 13, 26, 0.75);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
   cursor: pointer;
+  transition: transform 0.15s, color 0.2s;
 }
 
-.liked {
-  color: #ff6b86;
+.like:hover {
+  transform: scale(1.1);
+}
+
+.like.liked {
+  color: #ff5c8a;
+}
+
+.like.liked svg {
+  fill: #ff5c8a;
+}
+
+.remove {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #e6e7f2;
+  cursor: pointer;
+  transition: color 0.2s;
+
+}
+
+.remove:hover {
+  color: #ff6b6b;
 }
 
 .title {
-  margin: 0;
-  font-size: 15px;
+  margin: 8px 2px 0;
+  font-size: 16px;
   font-weight: 600;
   color: #e6e7f2;
-  font-size: 21px;
+  line-height: 1.3;
 }
 
 .year {
-  margin: 0;
+  margin: 0 2px 2px;
   font-size: 13px;
   color: #a3a6c2;
-  font-size: 15px;
+}
+
+.remove svg {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  background: #1b1d3a;
+  border-color: rgba(139, 140, 255, 0.45);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(139, 140, 255, 0.15),
+    0 10px 40px rgba(139, 140, 255, 0.15);
+}
+
+.title {
+  transition: color 0.25s ease;
+}
+
+.card:hover .title {
+  color: #b4b5ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
 }

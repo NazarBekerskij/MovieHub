@@ -1,5 +1,57 @@
-.layout{
-    display: flex;
+.layout {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(139, 140, 255, 0.18),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 0% 100%,
+      rgba(76, 110, 245, 0.1),
+      transparent 45%
+    ),
+    #0b0d1a;
+}
+
+.layout::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: conic-gradient(
+    from 205deg at 100% 0%,
+    transparent 0deg,
+    rgba(150, 150, 255, 0.14) 16deg,
+    rgba(190, 190, 255, 0.2) 25deg,
+    rgba(150, 150, 255, 0.14) 34deg,
+    transparent 50deg
+  );
+  filter: blur(30px);
+}
+
+.layout::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(220, 220, 255, 0.7) 1px, transparent 1.5px),
+    radial-gradient(rgba(220, 220, 255, 0.45) 1px, transparent 1.5px);
+  background-size: 120px 140px, 190px 170px;
+  background-position: 0 0, 60px 80px;
+  mask-image: conic-gradient(
+    from 205deg at 100% 0%,
+    transparent 0deg,
+    black 20deg,
+    black 30deg,
+    transparent 50deg
+  );
 }
 
 .content{
@@ -12,3 +64,4 @@
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 24px;
 }
+

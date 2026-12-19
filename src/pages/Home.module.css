@@ -1,0 +1,166 @@
+.home {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+
+}
+
+.hero {
+    display: flex;
+    gap: 28px;
+    padding: 24px;
+    background: #161830;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.heroPoster {
+    width: 160px;
+    aspect-ratio: 2 / 3;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.heroInfo {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.label {
+    margin: 0;
+    font-size: 13px;
+    color: #a3a6c2;
+}
+
+.heroTitle {
+    margin: 6px 0;
+    font-size: 34px;
+    color: #ffffff;
+}
+
+.heroMeta {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 15px;
+    color: #a3a6c2;
+}
+
+.star {
+    color: #ffc94d;
+    fill: #ffc94d;
+}
+
+.stats {
+    display: flex;
+    gap: 40px;
+}
+
+.statValue {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: #e6e7f2;
+}
+
+.statLabel {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #a3a6c2;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sectionHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.sectionTitle {
+    margin: 0;
+    font-size: 20px;
+}
+
+.more {
+    font-size: 14px;
+    color: #8b8cff;
+    text-decoration: none;
+}
+
+.more:hover {
+    color: #b4b5ff;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.empty {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.emptyTitle {
+    margin: 0 0 8px;
+    font-size: 26px;
+}
+
+.emptyText {
+    margin: 0;
+    color: #a3a6c2;
+}
+
+.heroBackdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-size: cover;
+    background-position: center 20%;
+}
+
+.heroBackdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            rgba(22, 24, 48, 0.95) 0%,
+            rgba(22, 24, 48, 0.75) 45%,
+            rgba(22, 24, 48, 0.35) 100%);
+}
+
+.heroBg {
+  position: absolute;
+  inset: -40px;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  filter: blur(40px) brightness(0.3) saturate(1.1);
+}
+
+.heroBg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(22, 24, 48, 1) 0%,
+    rgba(22, 24, 48, 0.85) 35%,
+    rgba(22, 24, 48, 0.4) 100%
+  );
+}

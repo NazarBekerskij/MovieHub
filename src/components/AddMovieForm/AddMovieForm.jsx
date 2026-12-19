@@ -4,7 +4,7 @@ import { useMovies } from "../../context/MoviesContext";
 import styles from "./AddMovieForm.module.css";
 
 import { searchMovies } from "../../api/tmdb";
-const PLACEHOLDER = "https://placehold.co/300x450";
+const PLACEHOLDER = "https://placehold.co/300x450/0b0d1a/6f7290?text=Poster";
 
 function AddMovieForm({ onClose }) {
   const { addMovie } = useMovies();
@@ -13,11 +13,7 @@ function AddMovieForm({ onClose }) {
   const [rating, setRating] = useState(1);
   const [results, setResults] = useState([]);
   const [poster, setPoster] = useState(PLACEHOLDER);
-
-  //   async function handleSearch() {
-  //     const found = await searchMovies(title);
-  //     setResults(found.slice(0, 5));
-  //   }
+  const [backdrop, setBackdrop] = useState(null)
 
   const skipSearch = useRef(false);
 
@@ -46,6 +42,11 @@ function AddMovieForm({ onClose }) {
         ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
         : PLACEHOLDER,
     );
+    setBackdrop(
+      movie.backdrop_path
+      ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`
+      : null
+    )
     setResults([]);
   }
 
@@ -56,6 +57,7 @@ function AddMovieForm({ onClose }) {
       year: Number(year),
       rating: Number(rating),
       poster,
+      backdrop,
     });
     onClose();
   }
@@ -69,20 +71,38 @@ function AddMovieForm({ onClose }) {
       >
         <h2 className={styles.title}>Додати фільм</h2>
 
-        <label className={styles.label}>
-          Назва
-          <input
-            className={styles.input}
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Назва"
-            required
-          />
-        </label>
+        <div className={styles.top}>
+          <img className={styles.preview} src={poster} alt="Постер" />
 
-        {/* <button type="button" onClick={handleSearch}>
-          Знайти
-        </button> */}
+          <div className={styles.fields}>
+            <label className={styles.label}>
+              Назва
+              <input
+                className={styles.input}
+                value={title}
+                onChange={(e) => {
+                  setTitle(e.target.value);
+                  setPoster(PLACEHOLDER);
+                  setBackdrop(null)
+                }}
+                placeholder="Назва"
+                required
+              />
+            </label>
+
+            <label className={styles.label}>
+              Рік
+              <input
+                className={styles.input}
+                value={year}
+                onChange={(e) => setYear(e.target.value)}
+                placeholder="Рік"
+                type="number"
+                required
+              />
+            </label>
+          </div>
+        </div>
 
         {results.length > 0 && (
           <ul className={styles.results}>
@@ -109,22 +129,7 @@ function AddMovieForm({ onClose }) {
           </ul>
         )}
 
-        <label className={styles.label}>
-          Рік
-          <input
-            className={styles.input}
-            value={year}
-            onChange={(e) => setYear(e.target.value)}
-            placeholder="Рік"
-            type="number"
-            required
-          />
-        </label>
-
-        {/* <label>
-          Оцінка (1-10)
-          <input value={rating} onChange={(e) => setRating(e.target.value)} type="number" min="1" max="10" required />
-        </label> */}
+      
 
         <div className={styles.label}>
           Оцінка

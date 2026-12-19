@@ -7,7 +7,7 @@ import { MoviesProvider } from "./context/MoviesContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <MoviesProvider>
         <App />
       </MoviesProvider>
