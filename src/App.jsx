@@ -20,6 +20,7 @@ function App() {
   return (
     <div className="layout">
       <Sidebar />
+      
       <main className="content">
         {showHeader && <Header onAddClick={() => setIsFormOpen(true)} />}
         {isFormOpen && <AddMovieForm onClose={() => setIsFormOpen(false)} />}
